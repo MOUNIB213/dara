@@ -132,7 +132,7 @@ export function loop(frame) {
     const y = scrollY; view.dy = y - view.y; view.y = y;
     if (site.calm && !dirty && !view.dy) return;
     dirty = false;
-    const k = 1 - Math.exp(-14 * raw), { x, y: py } = pointer;
+    const k = site.calm ? 1 : 1 - Math.exp(-14 * raw), { x, y: py } = pointer; // بلا انزلاق حين تُوقف الحركة
     view.speed += (clamp(raw ? view.dy / raw : 0, -4000, 4000) - view.speed) * (1 - Math.exp(-9 * raw));
     pointer.x += (pointer.tx - pointer.x) * k; pointer.y += (pointer.ty - pointer.y) * k;
     if (raw) { pointer.vx = (pointer.x - x) / raw; pointer.vy = (pointer.y - py) / raw; }

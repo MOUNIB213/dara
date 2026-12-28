@@ -116,7 +116,7 @@ test('تفاصيل المشروع تُفتح من رابطها، وتُغلق ب
   assert.ok(await page.locator('#sheet').evaluate((d) => d.open));
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#sheet').evaluate((d) => d.open), false);
-  assert.equal(new URL(page.url()).hash, '');
+  await page.waitForFunction(() => location.hash === '');
   await done();
 });
 
